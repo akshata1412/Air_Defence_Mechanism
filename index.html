@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Defense Navigation</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Global styles */
+    body {
+      background-color: #001f3d; /* Navy Blue background */
+      color: white; /* White text color */
+      font-family: 'Miniver', sans-serif;
+    }
+
+    /* Styling for the navbar */
+    .navbar {
+      background-color: transparent !important; /* Dark navy background for navbar */
+    }
+    .navbar .navbar-brand img {
+      height: 40px; /* Logo size */
+    }
+    .navbar-nav .nav-link {
+      color: #ffcc00!important; /* White text for links */
+      font-weight: bold;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #ffcc00 !important; /* Gold color on hover */
+    }
+
+
+    /* Custom styles for the video background */
+    #about {
+      position: relative;
+      overflow: hidden;
+      height: 400px;
+    }
+
+    /* Video background styling */
+    #about h1 {
+  font-size: 3rem;
+  color: #ffcc00; /* Gold color for heading */
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+#about p {
+  font-size: 1rem;
+  color: #ffffff; /* White text for readability */
+  background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent background */
+  padding: 20px 40px;
+  border-radius: 10px;
+  line-height: 1.6;
+  max-width: 800px; /* Set a max width for the paragraph */
+  margin: 0 auto; /* Center the paragraph */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3); /* Add some shadow for depth */
+}
+
+#about .container {
+  z-index: 1;
+}
+
+
+    #about video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit:cover;
+      opacity: 0.7; /* Makes the video a bit transparent so text is more readable */
+    }
+
+    /* Text overlay styling */
+    #about .text-overlay {
+      position:absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    /* Custom heading styles */
+    h1, h2, h3, h4 {
+      font-weight: bold;
+      color: #ffcc00; /* Gold color for headings */
+    }
+
+    /* Section padding and spacing */
+    section {
+      padding: 50px 0;
+    }
+
+    /* Style for text in sections */
+    .text-center p {
+      font-size: 1.2rem;
+      color: #d3d3d3; /* Light gray text for paragraphs */
+    }
+
+    /* Gallery and other section content adjustments */
+    .container {
+      max-width: 1200px;
+    }
+      /* Styling for Members Section */
+/* Styling for Members Section */
+#members .member {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+#members .member img {
+  width: 130px; /* Image size */
+  height: 120px; /* Image size */
+  border-radius: 50%; /* Make the images circular */
+  border: 3px solid #ffcc00; /* Border around the images */
+  margin-top: 15px; /* Space between the name and image */
+}
+
+#members .member h4 {
+  margin-bottom: 10px;
+  color: #ffcc00;
+  font-size: 1.2rem;
+}
+
+#members .member p {
+  color: #d3d3d3; /* Light gray for member roles */
+  font-weight: bold;
+}
+
+/* Make sure the section is responsive and items stack on smaller screens */
+@media (max-width: 768px) {
+  #members .col-md-3 {
+    flex: 0 0 100%; /* Ensure the columns stack on smaller screens */
+    max-width: 100%;
+    margin-bottom: 30px;
+  }
+}
+
+
+/* Home section styling */
+#home {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 0;
+  text-align: center;
+  background-color: #001f3d; /* Navy Blue background for the section */
+  color: white;
+  position: relative;
+}
+
+#home .container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap; /* Allow images and text to wrap on smaller screens */
+}
+
+#home .text-content {
+  flex: 1;
+  max-width: 50%; /* Text content will take up 50% of the section */
+  margin-right: 20px; /* Space between text and image */
+}
+
+#home h1.welcome-heading {
+  font-family: 'Courier New', Courier, monospace; /* Different font for welcome text */
+  font-size: 3rem; /* Larger font size for the welcome heading */
+  color: #ffcc00; /* Gold color for the welcome heading */
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+#home p {
+  font-size: 1.4rem; /* Larger font size for description */
+  color: #d3d3d3; /* Light gray text for readability */
+  margin-bottom: 30px; /* Space below the paragraph */
+  line-height: 1.8; /* More space between lines for readability */
+
+}
+
+#home h2 {
+  font-size: 2rem;
+  color: #ffcc00;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+#home .features-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+#home .features-list li {
+  font-size: 1.2rem;
+  color: #d3d3d3;
+  margin: 10px 0;
+}
+
+#home .image-container {
+  flex: 1;
+  max-width: 45%; /* Image container takes up 45% of the section */
+  text-align: center;
+}
+
+#home .image-container img {
+  width: 250px; /* Size for the circular image */
+  height: 250px; /* Size for the circular image */
+  border-radius: 50%; /* Circular images */
+  border: 5px solid #ffcc00; /* Gold border around images */
+  transition: transform 0.3s ease; /* Smooth transition for hover effect */
+}
+
+#home .image-container img:hover {
+  transform: scale(1.1); /* Zoom effect on hover */
+}
+
+/* Additional circular images below the main content */
+.additional-images {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.additional-images .image-item img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%; /* Circular images */
+  border: 5px solid #ffcc00; /* Gold border */
+  transition: transform 0.3s ease;
+}
+
+.additional-images .image-item img:hover {
+  transform: scale(1.05); /* Slight zoom on hover */
+}
+
+@media (max-width: 768px) {
+  /* Adjustments for smaller screens */
+  #home {
+    flex-direction: column; /* Stack content vertically on smaller screens */
+    text-align: center;
+  }
+
+  #home .container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #home .text-content {
+    max-width: 80%; /* Text content takes up more space on smaller screens */
+    margin-right: 0; /* Remove margin */
+  }
+
+  #home .image-container {
+    margin-top: 20px; /* Add space above image on smaller screens */
+  }
+
+  .additional-images {
+    flex-wrap: wrap; /* Allow images to stack if the screen is smaller */
+  }
+}
+/*scannar styling*/
+#scanner {
+  background-color: #001f3d; /* Dark blue background for the section */
+  color: white;
+}
+
+#scanner h1 {
+  font-size: 3rem;
+  color: #ffcc00;
+  font-weight: bold;
+}
+
+#scanner p {
+  font-size: 1.2rem;
+  color: #ffffff;
+  margin-bottom: 30px;
+}
+
+#scanner .btn {
+  font-weight: bold;
+  border-radius: 5px;
+  padding: 15px 30px;
+  transition: background-color 0.3s ease;
+}
+
+#scanner .btn:hover {
+  background-color: #e6b800; /* Slightly darker gold on hover */
+}
+.gallery-img {
+    border: 5px solid #ffcc00; /* Gold border around the images */
+    padding: 5px; /* Adds a small space between the image and the border */
+    transition: transform 0.3s ease; /* Smooth transition for hover effect */
+  }
+
+  .gallery-img:hover {
+    transform: scale(1.05); /* Zoom effect on hover */
+  }
+
+ </style>
+</head>
+<body>
+
+  <!-- Navbar (Fixed at the top) -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+      <!-- Logo on the left -->
+      <a class="navbar-brand" href="#">
+        <img src="https://akm-img-a-in.tosshub.com/indiatoday/images/photogallery/201204/indian-missles-8_041812074912.jpg?VersionId=TxWdnACzcwcrVRmVOC2k5q2dPYC7dAPv&size=686:*" alt="Air Defense Logo"> <!-- Replace 'logo.png' with your image path -->
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#gallery">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#members">Members</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#scanner">Scanner</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#updates">Current Updates</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sections (Placeholders) -->
+  <section id="home" class="text-center">
+    <div class="container d-flex justify-content-center align-items-start flex-wrap">
+      <!-- Left-aligned text: "Welcome to Home Defense Line" -->
+      <div class="text-content">
+        <h1 class="welcome-heading">Welcome to Home Defense Line</h1>
+        <p>
+          Our advanced Air Defense Missile System is designed to intercept and destroy
+          hostile aerial threats before they can cause damage. The mini model demonstrates the
+          core components of this defense mechanism, showcasing its precision, speed, and
+          efficiency.
+        </p>
+
+    
+    <!-- New section for additional circular images -->
+    <div class="additional-images d-flex justify-content-center mt-5">
+      <div class="image-item">
+        <img src="https://i0.wp.com/defenceupdate.in/wp-content/uploads/2018/03/qr-sam.jpg?fit=960%2C546&ssl=1&resize=1280%2C720" alt="Missile Part 1" class="rounded-circle" />
+      </div>
+      <div class="image-item">
+        <img src="https://www.robinradar.com/hubfs/RBR%20-%20blog%20image%20-%20radars%20protecting%20radars%20-%20image%201.png" alt="Missile Part 2" class="rounded-circle" />
+      </div>
+      <div class="image-item">
+        <img src="https://content.instructables.com/FNA/LY68/KMQBF1S8/FNALY68KMQBF1S8.jpg?auto=webp&frame=1&width=320&md=MjAyMS0wMy0yNiAyMzozNzowNC4w" alt="Missile Part 3" class="rounded-circle" />
+      </div>
+    </div>
+  </section>
+  
+<!-- About Us Section with Fullscreen Video -->
+<section id="about" class="py-5" style="position: relative; height: 100vh; overflow: hidden;">
+    <!-- Fullscreen Video Background -->
+    <video autoplay muted loop style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
+      <source src="https://media.istockphoto.com/id/665293632/video/artillery.mp4?s=mp4-640x640-is&k=20&c=ajzbCs-XtKACauR2CyIqNN90gG3sY93hF2x1oL7YTTY=" type="video/mp4"> 
+      Your browser does not support the video tag.
+    </video>
+  
+    <!-- Text content over the video -->
+    <div class="container" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 1;">
+      <h1 style="font-size: 3rem; color: #ffcc00; font-weight: bold;">About Us</h1>
+      <p style="font-size: 1.2rem; color: #ffffff; background-color: rgba(0, 0, 0, 0.6); padding: 20px 40px; border-radius: 10px;">
+        An air missile defense system is a technology designed to detect, track, and destroy incoming missiles, aircraft, and drones. It provides protection against hostile aerial threats, ensuring the safety of the nation from missile attacks and airborne threats.
+      </p>
+    </div>
+  </section>
+<!-- Gallery Section -->
+<section id="gallery" class="py-5 text-center">
+    <div class="container">
+      <h1>Gallery</h1>
+      <p>Explore the images of our advanced missile defense system and related technology.</p>
+  
+      <!-- Gallery Grid -->
+      <div class="row">
+        <!-- Image 1 -->
+        <div class="col-md-4">
+          <div class="gallery-item">
+            <img src="ar.jpg" alt="Gallery Image 1" class="rounded-circle img-fluid" />
+            <p>Missile Defense System</p>
+          </div>
+        </div>
+        <!-- Image 2 -->
+        <div class="col-md-4">
+          <div class="gallery-item">
+            <img src="ac.jpg" alt="Gallery Image 2" class="rounded-circle img-fluid" />
+            <p>Radar System</p>
+          </div>
+        </div>
+        <!-- Image 3 -->
+        <div class="col-md-4">
+          <div class="gallery-item">
+            <img src="me.jpg" alt="Gallery Image 3" class="rounded-circle img-fluid" />
+            <p>Advanced Technology</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  
+<!-- Members Section -->
+<section id="members" class="py-5 text-center">
+    <div class="container">
+      <h1>Our Members</h1>
+      <p>Meet the dedicated team behind the technology.</p>
+  
+      <!-- Flexbox Container for Members -->
+      <div class="row">
+        <!-- Member 1: Group Leader -->
+        <div class="col-md-3">
+          <div class="member">
+            <h4>Mahi Ghule</h4>
+            <img src="mahi.jpg" alt="Group Leader">
+            <p>Group Leader</p>
+          </div>
+        </div>
+  
+        <!-- Member 2: Assistant Leader -->
+        <div class="col-md-3">
+          <div class="member">
+            <h4>Harshal Patil</h4>
+            <img src="harshal.jpg" alt="Assistant Leader">
+            <p>Assistant Leader</p>
+          </div>
+        </div>
+  
+        <!-- Other Members -->
+        <div class="col-md-3">
+          <div class="member">
+            <h4>Akshata Deshpande</h4>
+            <img src="akshata.jpg" alt="Member 1">
+            <p>Website Developer</p>
+          </div>
+        </div>
+  
+        <div class="col-md-3">
+          <div class="member">
+            <h4>Shivam Almalkar</h4>
+            <img src="shivam.jpg" alt="Member 2">
+            <p>Hardware Manager</p>
+          </div>
+        </div>
+  
+        <div class="col-md-3">
+          <div class="member">
+            <h4>Mithil Shetty</h4>
+            <img src="mithil.jpg" alt="Member 3">
+            <p>Hardware Manager</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Scanner Section -->
+<section id="scanner" class="text-center py-5">
+    <div class="container">
+      <h1 style="font-size: 3rem; color: #ffcc00; font-weight: bold;">Scanner</h1>
+      <p style="font-size: 1.2rem; color: #ffffff; margin-bottom: 30px;">
+        Click the button below to access the scanner tool for advanced missile tracking.
+      </p>
+      
+      <!-- Button to open a new website -->
+      <a href="https://www.example.com" target="_blank">
+        <button class="btn btn-warning btn-lg" style="background-color: #ffcc00; border-color: #ffcc00; color: #001f3d; font-weight: bold;">
+          Open Scanner
+        </button>
+      </a>
+    </div>
+  </section>
+  
+  
+
+  <section id="updates" class="text-center">
+    <div class="container">
+      <h1>Current Updates</h1>
+      <p>Stay informed about the latest missile defense systems and tests.</p>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+

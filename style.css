@@ -1,0 +1,64 @@
+/* Custom Styles */
+body {
+   font-family: 'Arial', sans-serif;
+ }
+ 
+ section {
+   padding: 60px 0;
+ }
+ 
+ h1, h2, h4 {
+   color: #333;
+ }
+ 
+ footer {
+   background-color: #333;
+ }
+ 
+ footer p {
+   margin: 0;
+ }
+ 
+ footer a {
+   color: #fff;
+   text-decoration: none;
+ }
+ 
+ footer a:hover {
+   color: #ccc;
+ }
+ 
+ /* Style for the home section */
+ #home {
+   color: white;
+   text-align: center;
+ }
+ 
+ #home h1 {
+   font-size: 4rem;
+ }
+ 
+ #home p {
+   font-size: 1.25rem;
+ }
+ 
+ /* Responsive adjustments */
+ @media (max-width: 768px) {
+   .navbar-nav {
+     text-align: center;
+   }
+ 
+   .navbar-brand {
+     font-size: 1.5rem;
+   }
+ 
+   #home h1 {
+     font-size: 2.5rem;
+   }
+ 
+   #home p {
+     font-size: 1rem;
+   }
+ }
+ 
+ 
